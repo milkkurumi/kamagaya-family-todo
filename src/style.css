@@ -329,7 +329,8 @@ label.small {
 .status-bar {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 3px rgba(30, 36, 33, 0.05);
   padding: 0.85rem 1.1rem;
   margin-bottom: 0.9rem;
   display: flex;
@@ -749,7 +750,8 @@ label.small {
   background: var(--surface);
   border: 1px solid var(--line);
   border-left: 4px solid var(--line-strong);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 3px rgba(30, 36, 33, 0.05);
   margin-bottom: 0.6rem;
   overflow: hidden;
 }
@@ -841,6 +843,21 @@ label.small {
 }
 
 .left.urgent {
+  color: var(--must);
+}
+
+.left.badge {
+  display: inline-block;
+  padding: 0.08rem 0.55rem;
+  border-radius: 999px;
+  background: var(--rec-soft);
+  color: var(--rec);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.left.badge.urgent {
+  background: var(--must-soft);
   color: var(--must);
 }
 
@@ -2630,5 +2647,60 @@ footer .share-friend-box {
   }
   .link-buttons {
     justify-content: flex-start;
+  }
+}
+
+/* ───────── Home-screen banner ───────── */
+.a2hs-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-lg);
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.a2hs-banner p {
+  margin: 0;
+  flex: 1;
+  font-size: 0.88rem;
+}
+
+.a2hs-banner .small-btn {
+  flex-shrink: 0;
+}
+
+/* ───────── Mobile: bottom-fixed tab bar ───────── */
+@media (max-width: 720px) {
+  .app {
+    padding-bottom: 6.5rem;
+  }
+
+  .tabs {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    margin-bottom: 0;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    padding-bottom: calc(0.22rem + env(safe-area-inset-bottom));
+    background: rgba(240, 238, 232, 0.96);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 -2px 10px rgba(30, 36, 33, 0.08);
+  }
+
+  .tabs button {
+    font-size: 0.72rem;
+    padding: 0.55rem 0.1rem;
+  }
+
+  .toast {
+    bottom: 5.5rem;
   }
 }

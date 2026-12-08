@@ -104,11 +104,11 @@ export function TaskCard({ view, settings, onChange, onDeleteCustom, focused }: 
             )}
             {w.start && w.end && task.deadlineLabel && <span>期限：{task.deadlineLabel}</span>}
             {timing === 'now' && daysLeft !== undefined && !closed && (
-              <span className={`left ${daysLeft <= 7 ? 'urgent' : ''}`}>
+              <span className={`left badge ${daysLeft <= 7 ? 'urgent' : ''}`}>
                 {task.hardDeadline ? '提出期限' : '推奨期間'}まであと{daysLeft}日
               </span>
             )}
-            {timing === 'overdue' && <span className="left urgent">推奨期間超過</span>}
+            {timing === 'overdue' && <span className="left badge urgent">推奨期間超過</span>}
             {task.place && <span className="where">場所：{task.place}</span>}
             {state.date && (
               <span className="planned">
