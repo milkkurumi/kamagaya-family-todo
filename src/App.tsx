@@ -40,6 +40,29 @@ export default function App() {
   const [hideClosed, setHideClosed] = useState(true)
   const [toast, setToast] = useState('')
   const [focusId, setFocusId] = useState<string | undefined>()
+  // ホーム画面追加バナー用（2回目以降の訪問でのみ表示。端末内フラグのみで共有データには含めない）
+  const [a2hsDismissed, setA2hsDismissed] = useState<boolean>(() => {
+    try {
+      if (window.matchMedia('(display-mode: standalone)').matches) return true
+      return localStorage.getItem('kft-a2hs-dismissed') === '1'
+    } catch {
+      return true
+    }
+  })
+  const [prevVisits] = useState<number>(() => {
+    try {
+      return Number(localStorage.getItem('kft-visits') ?? '0') || 0
+    } catch {
+      return 0
+    }
+  })
+  useEffect(() => {
+    try {
+      localStorage.setItem('kft-visits', String(prevVisits + 1))
+    } catch {
+      /* 保存できなくても動作に影響しない */
+    }
+  }, [prevVisits])
 
   // カスタムタスク入力用ステート
   const [newTitle, setNewTitle] = useState('')
@@ -470,6 +493,29 @@ export default function App() {
               </div>
             </div>
           </div>
+        </section>
+      )}
+
+      {!a2hsDismissed && prevVisits >= 1 && (
+        <section className="a2hs-banner">
+          <p>
+            <strong>ホーム画面に追加すると便利です。</strong>
+            産院の待合室や市役所で1タップで開けます。ブラウザのメニューから「ホーム画面に追加」を選んでください。
+          </p>
+          <button
+            type="button"
+            className="ghost small-btn"
+            onClick={() => {
+              setA2hsDismissed(true)
+              try {
+                localStorage.setItem('kft-a2hs-dismissed', '1')
+              } catch {
+                /* 保存できなくても動作に影響しない */
+              }
+            }}
+          >
+            閉じる
+          </button>
         </section>
       )}
 
